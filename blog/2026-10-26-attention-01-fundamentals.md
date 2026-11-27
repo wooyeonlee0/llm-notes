@@ -146,8 +146,7 @@ $$\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right
 
 residual을 생략하고 연산 순서만 단순화하면 Alammar의 그림으로도 볼 수 있다 — 입력 $x$가 attention을 거쳐 $z$(attention 출력), FFN을 거쳐 $r$(최종 출력)이 되는 데이터 경로다. (이 그림은 **encoder**의 단순화라 residual·LayerNorm·causal mask가 생략돼 있고, 위의 SVG는 그 residual 연결을 나타낸 것이다.)
 
-![입력 x가 self-attention을 거쳐 z, FFN을 거쳐 r이 되는 encoder 데이터 흐름](assets/alammar-encoder_with_tensors_2.png)
-<sub>그림: Jay Alammar, The Illustrated Transformer</sub>
+**그림**: [입력 x가 self-attention을 거쳐 z, FFN을 거쳐 r이 되는 encoder 데이터 흐름](https://jalammar.github.io/images/t/encoder_with_tensors_2.png) — Jay Alammar, The Illustrated Transformer
 
 여기서 구분할 것이 둘이다. **흐르는 것은 데이터($x$)이고, 옆에서 일어나는 것은 연산(attention, FFN)이다.** 가중치($W_q$ 등)는 흐르지 않고, 연산 안에서 데이터를 변환하는 데 쓰인다.
 
