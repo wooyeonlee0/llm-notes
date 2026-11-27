@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="210" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="620" height="210" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:13px; }
+    .lbl { fill:#1f2328; font-size:13px; }
+    .small { fill:#59636e; font-size:11px; }
+    .x { fill:#ddf4ff; stroke:#0969da; }
+    .w { fill:#f6f8fa; stroke:#8c959f; }
+    .q { fill:#fff8c5; stroke:#9a6700; }
+    .k { fill:#ffebe9; stroke:#cf222e; }
+    .v { fill:#dafbe1; stroke:#1a7f37; }
+    .ln { stroke:#8c959f; stroke-width:1.2; marker-end:url(#arrX); }
+  </style>
+  <defs><marker id="arrX" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <rect class="x" x="30" y="76" width="80" height="46" rx="6"/>
+  <text class="lbl" x="52" y="105">x</text>
+  <text class="small" x="30" y="146">토큰의 현재 표현 (hidden state)</text>
+
+  <!-- W matrices -->
+  <rect class="w" x="220" y="20" width="100" height="36" rx="5"/>
+  <text class="lbl" x="248" y="43">Wq</text>
+  <rect class="w" x="220" y="82" width="100" height="36" rx="5"/>
+  <text class="lbl" x="248" y="105">Wk</text>
+  <rect class="w" x="220" y="144" width="100" height="36" rx="5"/>
+  <text class="lbl" x="248" y="167">Wv</text>
+  <text class="small" x="220" y="196">학습된 변환 행렬 (고정)</text>
+
+  <!-- arrows x->W -->
+  <line class="ln" x1="110" y1="92" x2="220" y2="38"/>
+  <line class="ln" x1="110" y1="99" x2="220" y2="100"/>
+  <line class="ln" x1="110" y1="106" x2="220" y2="162"/>
+
+  <!-- QKV outputs -->
+  <rect class="q" x="420" y="20" width="100" height="36" rx="5"/>
+  <text class="lbl" x="450" y="43">Q</text>
+  <rect class="k" x="420" y="82" width="100" height="36" rx="5"/>
+  <text class="lbl" x="450" y="105">K</text>
+  <rect class="v" x="420" y="144" width="100" height="36" rx="5"/>
+  <text class="lbl" x="450" y="167">V</text>
+
+  <line class="ln" x1="320" y1="38" x2="420" y2="38"/>
+  <line class="ln" x1="320" y1="100" x2="420" y2="100"/>
+  <line class="ln" x1="320" y1="162" x2="420" y2="162"/>
+
+  <text class="small" x="420" y="196">Q = x·Wq, K = x·Wk, V = x·Wv</text>
+</svg>
