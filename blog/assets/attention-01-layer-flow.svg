@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="355" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="760" height="355" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:13px; }
+    .lbl { fill:#1f2328; font-size:12px; }
+    .small { fill:#59636e; font-size:11px; }
+    .stream { fill:#ddf4ff; stroke:#0969da; }
+    .attn { fill:#fff8c5; stroke:#9a6700; }
+    .ffn { fill:#dafbe1; stroke:#1a7f37; }
+    .main { stroke:#0969da; stroke-width:2; fill:none; marker-end:url(#arr-blue); }
+    .ln { stroke:#8c959f; stroke-width:1.2; fill:none; marker-end:url(#arr-gray); }
+    .split { fill:#0969da; }
+  </style>
+  <defs>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#0969da"/></marker>
+    <marker id="arr-gray" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker>
+  </defs>
+
+  <text class="t" x="20" y="24">Transformer layer: residual stream에 Attention과 FFN update를 더한다</text>
+  <text class="small" x="20" y="126">main stream — token별 hidden state</text>
+
+  <!-- Main residual stream -->
+  <rect class="stream" x="20" y="140" width="65" height="40" rx="5"/>
+  <text class="lbl" x="39" y="165">x(l)</text>
+  <line class="main" x1="85" y1="160" x2="384" y2="160"/>
+  <circle class="split" cx="110" cy="160" r="3"/>
+
+  <!-- Attention side path -->
+  <text class="small" x="135" y="100">Attention side path</text>
+  <path class="ln" d="M110,160 L110,60 L135,60"/>
+  <rect class="attn" x="135" y="40" width="140" height="40" rx="5"/>
+  <text class="lbl" x="153" y="57">MHA: Q/K/V</text>
+  <text class="small" x="148" y="72">heads 결합 출력</text>
+  <line class="ln" x1="275" y1="60" x2="300" y2="60"/>
+  <rect class="attn" x="300" y="40" width="70" height="40" rx="5"/>
+  <text class="lbl" x="320" y="65">W_o</text>
+  <path class="ln" d="M370,60 L400,60 L400,144"/>
+  <circle cx="400" cy="160" r="14" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text class="lbl" x="396" y="165">+</text>
+
+  <line class="main" x1="414" y1="160" x2="425" y2="160"/>
+  <rect class="stream" x="425" y="140" width="80" height="40" rx="5"/>
+  <text class="lbl" x="441" y="165">x_mid</text>
+  <line class="main" x1="505" y1="160" x2="634" y2="160"/>
+  <circle class="split" cx="535" cy="160" r="3"/>
+
+  <!-- FFN side path -->
+  <text class="small" x="550" y="232">FFN side path</text>
+  <path class="ln" d="M535,160 L535,270 L550,270"/>
+  <rect class="ffn" x="550" y="250" width="80" height="40" rx="5"/>
+  <text class="lbl" x="574" y="266">FFN</text>
+  <text class="small" x="559" y="281">token MLP</text>
+  <path class="ln" d="M630,270 L650,270 L650,176"/>
+  <circle cx="650" cy="160" r="14" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text class="lbl" x="646" y="165">+</text>
+
+  <line class="main" x1="664" y1="160" x2="680" y2="160"/>
+  <rect class="stream" x="680" y="140" width="65" height="40" rx="5"/>
+  <text class="lbl" x="691" y="165">x(l+1)</text>
+
+  <text class="small" x="20" y="315">Residual 연결 덕분에 원래 x가 main stream으로 그대로 전달되고, 각 module은 계산한 update를 더한다.</text>
+  <text class="small" x="20" y="340">main stream(파랑) = 데이터 흐름 (x) · side path(노랑/초록) = 연산 (attention, FFN) · 가중치는 연산 안에서만 사용</text>
+</svg>
