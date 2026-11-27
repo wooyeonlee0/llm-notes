@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="760" height="300" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .lbl { fill:#1f2328; font-size:13px; }
+    .small { fill:#59636e; font-size:11px; }
+    .box { fill:#f6f8fa; stroke:#8c959f; }
+    .io { fill:#ddf4ff; stroke:#0969da; }
+    .core { fill:#fff8c5; stroke:#9a6700; }
+    .out { fill:#dafbe1; stroke:#1a7f37; }
+    .ln { stroke:#8c959f; stroke-width:1.2; marker-end:url(#arrB); }
+  </style>
+  <defs><marker id="arrB" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <!-- Attention box boundary -->
+  <rect x="100" y="36" width="500" height="220" rx="10" fill="none" stroke="#0969da" stroke-dasharray="5 4"/>
+  <text class="t" x="112" y="30">Attention module (한 layer 안)</text>
+
+  <!-- input x -->
+  <rect class="io" x="16" y="118" width="64" height="44" rx="6"/>
+  <text class="lbl" x="42" y="146">x</text>
+  <line class="ln" x1="80" y1="140" x2="112" y2="140"/>
+  <text class="small" x="88" y="130">x</text>
+
+  <!-- QKV projection -->
+  <rect class="box" x="112" y="96" width="130" height="88" rx="6"/>
+  <text class="lbl" x="124" y="122">QKV projection</text>
+  <text class="small" x="124" y="146">Wq, Wk, Wv</text>
+  <text class="small" x="124" y="168">Q=xWq, K=xWk, V=xWv</text>
+
+  <line class="ln" x1="242" y1="140" x2="280" y2="140"/>
+  <text class="small" x="244" y="130">Q, K, V</text>
+
+  <!-- attention core -->
+  <rect class="core" x="280" y="76" width="170" height="128" rx="6"/>
+  <text class="lbl" x="292" y="104">Attention 계산</text>
+  <text class="small" x="292" y="130">S = QK^T / √d_k</text>
+  <text class="small" x="292" y="152">α = softmax(S)</text>
+  <text class="small" x="292" y="174">z = Σ α_i V_i</text>
+
+  <line class="ln" x1="450" y1="140" x2="488" y2="140"/>
+  <text class="small" x="462" y="130">z</text>
+
+  <!-- output projection -->
+  <rect class="box" x="488" y="104" width="96" height="72" rx="6"/>
+  <text class="lbl" x="500" y="132">Wo</text>
+  <text class="small" x="500" y="156">output proj.</text>
+
+  <line class="ln" x1="584" y1="140" x2="648" y2="140"/>
+  <text class="small" x="596" y="128">W_o·z</text>
+  <rect class="out" x="648" y="118" width="84" height="44" rx="6"/>
+  <text class="lbl" x="660" y="146">attn_out</text>
+
+  <text class="small" x="100" y="282">QKV 생성 → QK/softmax/V 가중합 → Wo projection → residual stream으로</text>
+</svg>
