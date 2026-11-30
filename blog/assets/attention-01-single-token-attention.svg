@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="240" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="740" height="240" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:13px; }
+    .lbl { fill:#1f2328; font-size:13px; }
+    .small { fill:#59636e; font-size:11px; }
+    .box { fill:#f6f8fa; stroke:#8c959f; }
+    .core { fill:#fff8c5; stroke:#9a6700; }
+    .out { fill:#dafbe1; stroke:#1a7f37; }
+    .ln { stroke:#8c959f; stroke-width:1.2; marker-end:url(#arrQ); }
+  </style>
+  <defs><marker id="arrQ" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <text class="t" x="16" y="24">single-token — 한 토큰의 query q가 자기 자신을 포함한 과거 L개 K/V와 계산</text>
+
+  <rect class="box" x="20" y="52" width="110" height="60" rx="6"/>
+  <text class="lbl" x="42" y="80">q</text>
+  <text class="small" x="32" y="100">1 × d_k</text>
+  <rect class="box" x="20" y="128" width="110" height="60" rx="6"/>
+  <text class="lbl" x="42" y="156">Kᵀ</text>
+  <text class="small" x="32" y="176">d_k × L</text>
+
+  <line class="ln" x1="130" y1="82" x2="170" y2="100"/>
+  <line class="ln" x1="130" y1="158" x2="170" y2="140"/>
+  <text class="small" x="138" y="66">dot</text>
+
+  <rect class="core" x="170" y="86" width="130" height="72" rx="6"/>
+  <text class="lbl" x="186" y="116">s = q·Kᵀ/√d_k</text>
+  <text class="small" x="182" y="140">1 × L (과거 토큰별 점수)</text>
+
+  <line class="ln" x1="300" y1="122" x2="340" y2="122"/>
+  
+
+  <rect class="core" x="340" y="86" width="130" height="72" rx="6"/>
+  <text class="lbl" x="352" y="116">α = softmax(s)</text>
+  <text class="small" x="352" y="140">1 × L</text>
+
+  <rect class="box" x="530" y="52" width="110" height="60" rx="6"/>
+  <text class="lbl" x="554" y="80">V</text>
+  <text class="small" x="540" y="100">L × d_k</text>
+  <line class="ln" x1="585" y1="112" x2="585" y2="132"/>
+
+  <rect class="out" x="520" y="132" width="130" height="72" rx="6"/>
+  <text class="lbl" x="536" y="162">z = Σ α_j v_j</text>
+  <text class="small" x="532" y="186">1 × d_k</text>
+  <line class="ln" x1="470" y1="122" x2="520" y2="158"/>
+
+  <text class="small" x="20" y="224">decode는 query 1개만 새로 계산하지만, 과거 L개 K/V 전체와 비교한다. prefill은 이걸 L개 출력에 대해 동시에 한다.</text>
+</svg>
