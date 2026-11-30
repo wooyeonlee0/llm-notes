@@ -13,15 +13,15 @@
   <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
 
   <text class="t" x="20" y="22">① Attention = Q·K로 만든 가중치로 V(내용)를 weighted sum</text>
-  <rect class="box" x="20" y="45" width="86" height="34" rx="5"/><text class="lbl" x="38" y="66">Q (나)</text>
+  <rect class="box" x="20" y="45" width="110" height="34" rx="5"/><text class="lbl" x="38" y="66">Q (현재 토큰들)</text>
   <rect class="box" x="150" y="45" width="150" height="34" rx="5"/><text class="lbl" x="170" y="66">K (과거 토큰들)</text>
   <path class="ln" d="M63,79 V91 H325 V62 H334" fill="none"/>
-  <rect class="soft" x="340" y="45" width="180" height="34" rx="5"/><text class="lbl" x="352" y="66">softmax(QKᵀ/√d) = 가중치</text>
+  <rect class="soft" x="340" y="45" width="180" height="34" rx="5"/><text class="lbl" x="352" y="66">softmax(QKᵀ/√d_k) = 가중치</text>
   <line class="ln" x1="300" y1="62" x2="334" y2="62"/>
   <rect class="box" x="560" y="45" width="150" height="34" rx="5"/><text class="lbl" x="580" y="66">V (과거 토큰들)</text>
   <path class="ln" d="M430,79 V91 H635 V85" fill="none"/>
-  <text class="small" x="150" y="115">Q와 K가 함께 각 과거 토큰의 가중치를 계산</text>
-  <text class="small" x="560" y="115">가중치 × V → 내 새 표현 완성</text>
+  <text class="small" x="150" y="115">각 현재 토큰의 Q와 과거 K로 가중치 계산</text>
+  <text class="small" x="560" y="115">가중치 × V → 각 토큰의 새 표현</text>
 
   <!-- causal mask grid -->
   <text class="t" x="20" y="150">② Causal mask: i번 토큰은 j ≤ i만 본다 (초록=허용, 회색=차단 −∞)</text>
