@@ -24,19 +24,22 @@
 
   <!-- QKV projection -->
   <rect class="box" x="112" y="96" width="130" height="88" rx="6"/>
-  <text class="lbl" x="124" y="122">QKV projection</text>
+  <text class="lbl" x="124" y="122">qkv projection</text>
   <text class="small" x="124" y="146">Wq, Wk, Wv</text>
-  <text class="small" x="124" y="168">Q=xWq, K=xWk, V=xWv</text>
+  <text class="small" x="124" y="168">q=xWq, k=xWk, v=xWv</text>
 
   <line class="ln" x1="242" y1="140" x2="280" y2="140"/>
-  <text class="small" x="244" y="130">Q, K, V</text>
+  <text class="small" x="244" y="130">q, k, v</text>
 
   <!-- attention core -->
   <rect class="core" x="280" y="76" width="170" height="128" rx="6"/>
   <text class="lbl" x="292" y="104">Attention 계산</text>
-  <text class="small" x="292" y="130">S = QK^T / √d_k</text>
-  <text class="small" x="292" y="152">α = softmax(S)</text>
-  <text class="small" x="292" y="174">z = Σ α_i V_i</text>
+  <text class="small" x="292" y="130">s = qK^T / √d_k</text>
+  <text class="small" x="292" y="152">α = softmax(s)</text>
+  <text class="small" x="292" y="174">z = Σ α_i v_i</text>
+  <!-- head 1 lane -->
+  <rect x="104" y="68" width="354" height="144" fill="none" stroke="#8c959f" stroke-width="1"/>
+  <text class="small" x="112" y="86">head 1</text>
 
   <line class="ln" x1="450" y1="140" x2="488" y2="140"/>
   <text class="small" x="462" y="130">z</text>
