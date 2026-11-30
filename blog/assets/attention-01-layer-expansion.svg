@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="880" height="440" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .lbl { fill:#1f2328; font-size:13px; }
+    .small { fill:#59636e; font-size:11px; }
+    .io { fill:#ddf4ff; stroke:#0969da; }
+    .box { fill:#f6f8fa; stroke:#8c959f; }
+    .core { fill:#fff8c5; stroke:#9a6700; }
+    .out { fill:#dafbe1; stroke:#1a7f37; }
+    .ln { stroke:#8c959f; stroke-width:1.2; marker-end:url(#arrL); }
+    .res { stroke:#8250df; stroke-width:1.2; fill:none; stroke-dasharray:4 3; marker-end:url(#arrP); }
+    .grp { fill:none; stroke:#0969da; stroke-dasharray:5 4; }
+  </style>
+  <defs>
+    <marker id="arrL" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker>
+    <marker id="arrP" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8250df"/></marker>
+  </defs>
+
+  <!-- Panel A: layer internals (이 박스가 ②의 Layer 1~N 중 하나) -->
+  <rect class="box" x="10" y="52" width="620" height="184" rx="8"/>
+  <text class="small" x="20" y="68">Layer ℓ</text>
+  <text class="t" x="16" y="34">① 한 layer의 내부 — attention module이 그 안에 있다</text>
+
+  <rect class="io" x="16" y="140" width="70" height="44" rx="6"/>
+  <text class="lbl" x="30" y="168">x(ℓ)</text>
+  <line class="ln" x1="86" y1="162" x2="120" y2="162"/>
+
+  <rect class="grp" x="120" y="104" width="180" height="116" rx="8"/>
+  <text class="small" x="130" y="122">Attention module</text>
+  <rect class="core" x="130" y="132" width="160" height="72" rx="6"/>
+  <text class="small" x="142" y="158">QKV → attention 계산 → Wo</text>
+  <text class="small" x="142" y="182">(맨 앞에서 본 box)</text>
+
+  <line class="ln" x1="300" y1="162" x2="330" y2="162"/>
+  <circle cx="342" cy="162" r="12" fill="#ffffff" stroke="#8c959f"/>
+  <text class="lbl" x="337" y="167">+</text>
+  <line class="ln" x1="354" y1="162" x2="380" y2="162"/>
+
+  <rect class="out" x="380" y="140" width="80" height="44" rx="6"/>
+  <text class="lbl" x="404" y="168">FFN</text>
+  <line class="ln" x1="460" y1="162" x2="490" y2="162"/>
+  <circle cx="502" cy="162" r="12" fill="#ffffff" stroke="#8c959f"/>
+  <text class="lbl" x="497" y="167">+</text>
+  <line class="ln" x1="514" y1="162" x2="540" y2="162"/>
+
+  <rect class="io" x="540" y="140" width="80" height="44" rx="6"/>
+  <text class="lbl" x="552" y="168">x(ℓ+1)</text>
+
+  <!-- residual skips -->
+  <path class="res" d="M 51 140 L 51 100 L 342 100 L 342 148"/>
+  <text class="small" x="180" y="94">residual — 원래 값을 그대로 더함</text>
+  <path class="res" d="M 392 140 L 392 78 L 502 78 L 502 148"/>
+  <text class="small" x="410" y="72">residual</text>
+
+  <!-- Panel B: L stacking -->
+  <text class="t" x="16" y="268">② 모델 — 같은 layer를 N_layers번 적층</text>
+
+  <rect class="io" x="20" y="320" width="70" height="44" rx="6"/>
+  <text class="lbl" x="34" y="348">x(0)</text>
+  <text class="small" x="20" y="382">임베딩</text>
+  <line class="ln" x1="90" y1="342" x2="120" y2="342"/>
+
+  <rect class="box" x="120" y="318" width="90" height="48" rx="6"/>
+  <text class="lbl" x="146" y="348">Layer 1</text>
+  <line class="ln" x1="210" y1="342" x2="240" y2="342"/>
+
+  <rect class="box" x="240" y="318" width="90" height="48" rx="6"/>
+  <text class="lbl" x="266" y="348">Layer 2</text>
+  <line class="ln" x1="330" y1="342" x2="360" y2="342"/>
+
+  <text class="lbl" x="368" y="348">⋯</text>
+  <line class="ln" x1="390" y1="342" x2="420" y2="342"/>
+
+  <rect class="box" x="420" y="318" width="90" height="48" rx="6"/>
+  <text class="lbl" x="446" y="348">Layer N</text>
+  <line class="ln" x1="510" y1="342" x2="540" y2="342"/>
+
+  <rect class="io" x="540" y="320" width="70" height="44" rx="6"/>
+  <text class="lbl" x="554" y="348">x(N)</text>
+  <line class="ln" x1="610" y1="342" x2="640" y2="342"/>
+
+  <rect class="box" x="640" y="318" width="90" height="48" rx="6"/>
+  <text class="lbl" x="660" y="348">lm_head</text>
+  <line class="ln" x1="730" y1="342" x2="760" y2="342"/>
+
+  <rect class="out" x="760" y="320" width="90" height="44" rx="6"/>
+  <text class="lbl" x="784" y="348">logits</text>
+
+  <text class="small" x="16" y="424">Layer마다 자기 Wq/Wk/Wv/FFN weights — 서로 다른 변환. KV cache도 layer별로 따로 쌓임.</text>
+</svg>
