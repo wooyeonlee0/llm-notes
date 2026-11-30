@@ -32,10 +32,10 @@
   <text class="lbl" x="132" y="90">QKV projection</text>
   <text class="small" x="132" y="110">Wq¹, Wk¹, Wv¹</text>
   <line class="ln" x1="250" y1="94" x2="300" y2="94"/>
-  <text class="small" x="256" y="86">Q,K,V</text>
+  <text class="small" x="256" y="86">q,k,v</text>
   <rect class="core" x="300" y="54" width="180" height="80" rx="6"/>
   <text class="lbl" x="312" y="82">Attention 계산</text>
-  <text class="small" x="312" y="104">S, α, z⁽¹⁾ = Σ α_i V_i</text>
+  <text class="small" x="312" y="104">s, α, z⁽¹⁾ = Σ α_i v_i</text>
   <line class="ln" x1="80" y1="160" x2="120" y2="94"/>
   <text class="small" x="88" y="120">x</text>
 
@@ -46,10 +46,10 @@
   <text class="lbl" x="132" y="240">QKV projection</text>
   <text class="small" x="132" y="260">Wq², Wk², Wv²</text>
   <line class="ln" x1="250" y1="244" x2="300" y2="244"/>
-  <text class="small" x="256" y="236">Q,K,V</text>
+  <text class="small" x="256" y="236">q,k,v</text>
   <rect class="core" x="300" y="204" width="180" height="80" rx="6"/>
   <text class="lbl" x="312" y="232">Attention 계산</text>
-  <text class="small" x="312" y="254">S, α, z⁽²⁾ = Σ α_i V_i</text>
+  <text class="small" x="312" y="254">s, α, z⁽²⁾ = Σ α_i v_i</text>
   <line class="ln" x1="80" y1="160" x2="120" y2="244"/>
   <text class="small" x="88" y="216">x</text>
 
@@ -65,7 +65,7 @@
   <text class="small" x="548" y="178">[z⁽¹⁾ ‖ z⁽²⁾]</text>
 
   <line class="ln" x1="630" y1="160" x2="670" y2="160"/>
-  <text class="small" x="636" y="150">Z</text>
+  <text class="small" x="636" y="150">z_cat</text>
 
   <!-- Wo -->
   <rect class="box" x="670" y="136" width="70" height="48" rx="6"/>
@@ -73,7 +73,7 @@
   <text class="small" x="676" y="178">aggregate</text>
 
   <line class="ln" x1="740" y1="160" x2="780" y2="160"/>
-  <text class="small" x="744" y="150">W_o·Z</text>
+  <text class="small" x="744" y="150">W_o·z_cat</text>
 
   <!-- output -->
   <rect class="out" x="780" y="138" width="90" height="44" rx="6"/>
