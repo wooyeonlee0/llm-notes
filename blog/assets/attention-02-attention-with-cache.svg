@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="760" height="260" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:13px; }
+    .lbl { fill:#1f2328; font-size:13px; }
+    .small { fill:#59636e; font-size:11px; }
+    .box { fill:#f6f8fa; stroke:#8c959f; }
+    .cache { fill:#ddf4ff; stroke:#0969da; stroke-dasharray:4 3; }
+    .core { fill:#fff8c5; stroke:#9a6700; }
+    .out { fill:#dafbe1; stroke:#1a7f37; }
+    .ln { stroke:#8c959f; stroke-width:1.2; marker-end:url(#arrQC); }
+  </style>
+  <defs><marker id="arrQC" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <text class="t" x="16" y="24">Attention #1의 계산 그림에 KV cache를 얹으면 — q3만 새로, K/V는 cache</text>
+
+  <rect class="box" x="20" y="52" width="110" height="60" rx="6"/>
+  <text class="lbl" x="42" y="80">q3 (new)</text>
+  <text class="small" x="32" y="100">1 × d_k</text>
+  <rect class="cache" x="20" y="128" width="110" height="60" rx="6"/>
+  <text class="lbl" x="42" y="156">Kᵀ (cache)</text>
+  <text class="small" x="32" y="176">d_k × L</text>
+
+  <line class="ln" x1="130" y1="82" x2="170" y2="100"/>
+  <line class="ln" x1="130" y1="158" x2="170" y2="140"/>
+  <text class="small" x="138" y="66">dot</text>
+
+  <rect class="core" x="170" y="86" width="130" height="72" rx="6"/>
+  <text class="lbl" x="186" y="116">s = q3·Kᵀ/√d_k</text>
+  <text class="small" x="182" y="140">1 × L</text>
+
+  <line class="ln" x1="300" y1="122" x2="340" y2="122"/>
+  <rect class="core" x="340" y="86" width="130" height="72" rx="6"/>
+  <text class="lbl" x="352" y="116">α = softmax(s)</text>
+  <text class="small" x="352" y="140">1 × L</text>
+
+  <rect class="cache" x="530" y="52" width="110" height="60" rx="6"/>
+  <text class="lbl" x="554" y="80">V (cache)</text>
+  <text class="small" x="540" y="100">L × d_k</text>
+  <line class="ln" x1="585" y1="112" x2="585" y2="132"/>
+
+  <rect class="out" x="520" y="132" width="130" height="72" rx="6"/>
+  <text class="lbl" x="536" y="162">z3 = Σ α_j v_j</text>
+  <text class="small" x="532" y="186">1 × d_k</text>
+  <line class="ln" x1="470" y1="122" x2="520" y2="158"/>
+
+  <text class="small" x="20" y="214">K/V는 cache에서 읽고, 새 token의 k3, v3만 cache에 append한다.</text>
+  <text class="small" x="20" y="238">cache가 없으면 Kᵀ와 V도 매번 다시 계산해야 한다.</text>
+</svg>

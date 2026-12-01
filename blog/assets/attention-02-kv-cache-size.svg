@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="760" height="390" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .lbl { fill:#1f2328; font-size:12px; }
+    .big { fill:#1f2328; font-weight:bold; font-size:15px; }
+    .small { fill:#59636e; font-size:11px; }
+    .k { fill:#ddf4ff; stroke:#0969da; }
+    .v { fill:#dafbe1; stroke:#1a7f37; }
+    .layer { fill:#f6f8fa; stroke:#8c959f; }
+    .dim { stroke:#9a6700; stroke-width:1; }
+  </style>
+  <defs>
+    <!-- Eight heads; each head owns one K vector and one V vector. -->
+    <g id="head8">
+      <rect class="k" x="0" y="0" width="62" height="18" rx="3"/><rect class="v" x="0" y="30" width="62" height="18" rx="3"/>
+      <rect class="k" x="86" y="0" width="62" height="18" rx="3"/><rect class="v" x="86" y="30" width="62" height="18" rx="3"/>
+      <rect class="k" x="172" y="0" width="62" height="18" rx="3"/><rect class="v" x="172" y="30" width="62" height="18" rx="3"/>
+      <rect class="k" x="258" y="0" width="62" height="18" rx="3"/><rect class="v" x="258" y="30" width="62" height="18" rx="3"/>
+      <rect class="k" x="344" y="0" width="62" height="18" rx="3"/><rect class="v" x="344" y="30" width="62" height="18" rx="3"/>
+      <rect class="k" x="430" y="0" width="62" height="18" rx="3"/><rect class="v" x="430" y="30" width="62" height="18" rx="3"/>
+      <rect class="k" x="516" y="0" width="62" height="18" rx="3"/><rect class="v" x="516" y="30" width="62" height="18" rx="3"/>
+      <rect class="k" x="602" y="0" width="62" height="18" rx="3"/><rect class="v" x="602" y="30" width="62" height="18" rx="3"/>
+    </g>
+  </defs>
+
+  <text class="t" x="20" y="24">Llama-3.1-8B — 1 token: layer마다 8개 head, head마다 K/V vector 쌍</text>
+
+  <!-- One expanded layer -->
+  <rect class="layer" x="20" y="42" width="720" height="168" rx="7"/>
+  <text class="lbl" x="32" y="66">layer 1</text>
+  <rect class="k" x="624" y="54" width="16" height="12" rx="2"/><text class="small" x="644" y="65">K</text>
+  <rect class="v" x="674" y="54" width="16" height="12" rx="2"/><text class="small" x="694" y="65">V</text>
+
+  <text class="small" x="62" y="94">h1</text><text class="small" x="148" y="94">h2</text>
+  <text class="small" x="234" y="94">h3</text><text class="small" x="320" y="94">h4</text>
+  <text class="small" x="406" y="94">h5</text><text class="small" x="492" y="94">h6</text>
+  <text class="small" x="578" y="94">h7</text><text class="small" x="664" y="94">h8</text>
+  <use href="#head8" x="42" y="108"/>
+
+  <!-- head_dim as vector length -->
+  <line class="dim" x1="42" y1="184" x2="104" y2="184"/>
+  <line class="dim" x1="42" y1="180" x2="42" y2="188"/><line class="dim" x1="104" y1="180" x2="104" y2="188"/>
+  <text class="small" x="112" y="188">head_dim = 128 (1D vector의 길이)</text>
+
+  <!-- Repeated layers: each also contains eight K/V pairs -->
+  <rect class="layer" x="20" y="224" width="410" height="32" rx="5"/>
+  <use href="#head8" transform="translate(30 227) scale(0.43)"/>
+  <text class="lbl" x="330" y="245">layer 1</text>
+  <rect class="layer" x="20" y="262" width="410" height="32" rx="5"/>
+  <use href="#head8" transform="translate(30 265) scale(0.43)"/>
+  <text class="lbl" x="330" y="283">layer 2</text>
+  <rect class="layer" x="20" y="300" width="410" height="32" rx="5"/>
+  <use href="#head8" transform="translate(30 303) scale(0.43)"/>
+  <text class="lbl" x="330" y="321">…</text>
+  <text class="big" x="466" y="282">× 32 layers</text>
+
+  <!-- numeric result -->
+  <rect class="layer" x="20" y="342" width="716" height="40" rx="6"/>
+  <text class="big" x="36" y="367">2(K,V) × 32 × 8 × 128 × 2B = 128 KiB / token  →  ×100K = 12.21 GiB</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="240" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="760" height="240" fill="#ffffff"/>
+  <style>
+    .q { fill:#ddf4ff; stroke:#0969da; }
+    .kv { fill:#dafbe1; stroke:#1a7f37; }
+    .t { fill:#1f2328; font-weight:bold; }
+    .lbl { fill:#59636e; }
+    .ln { stroke:#8c959f; stroke-width:1; }
+  </style>
+  <!-- MHA -->
+  <text class="t" x="20" y="22">MHA — Q head마다 자기 KV (4 KV heads)</text>
+  <g>
+    <rect class="q" x="20" y="40" width="40" height="24" rx="4"/><text class="lbl" x="32" y="56">Q1</text>
+    <rect class="q" x="70" y="40" width="40" height="24" rx="4"/><text class="lbl" x="82" y="56">Q2</text>
+    <rect class="q" x="120" y="40" width="40" height="24" rx="4"/><text class="lbl" x="132" y="56">Q3</text>
+    <rect class="q" x="170" y="40" width="40" height="24" rx="4"/><text class="lbl" x="182" y="56">Q4</text>
+    <rect class="kv" x="20" y="100" width="40" height="24" rx="4"/><text class="lbl" x="26" y="116">KV1</text>
+    <rect class="kv" x="70" y="100" width="40" height="24" rx="4"/><text class="lbl" x="76" y="116">KV2</text>
+    <rect class="kv" x="120" y="100" width="40" height="24" rx="4"/><text class="lbl" x="126" y="116">KV3</text>
+    <rect class="kv" x="170" y="100" width="40" height="24" rx="4"/><text class="lbl" x="176" y="116">KV4</text>
+    <line class="ln" x1="40" y1="64" x2="40" y2="100"/><line class="ln" x1="90" y1="64" x2="90" y2="100"/>
+    <line class="ln" x1="140" y1="64" x2="140" y2="100"/><line class="ln" x1="190" y1="64" x2="190" y2="100"/>
+  </g>
+  <!-- GQA -->
+  <text class="t" x="280" y="22">GQA — Q head 2개씩 KV 공유 (2 KV)</text>
+  <g>
+    <rect class="q" x="280" y="40" width="40" height="24" rx="4"/><text class="lbl" x="292" y="56">Q1</text>
+    <rect class="q" x="330" y="40" width="40" height="24" rx="4"/><text class="lbl" x="342" y="56">Q2</text>
+    <rect class="q" x="380" y="40" width="40" height="24" rx="4"/><text class="lbl" x="392" y="56">Q3</text>
+    <rect class="q" x="430" y="40" width="40" height="24" rx="4"/><text class="lbl" x="442" y="56">Q4</text>
+    <rect class="kv" x="305" y="100" width="40" height="24" rx="4"/><text class="lbl" x="311" y="116">KV1</text>
+    <rect class="kv" x="405" y="100" width="40" height="24" rx="4"/><text class="lbl" x="411" y="116">KV2</text>
+    <line class="ln" x1="300" y1="64" x2="325" y2="100"/><line class="ln" x1="350" y1="64" x2="325" y2="100"/>
+    <line class="ln" x1="400" y1="64" x2="425" y2="100"/><line class="ln" x1="450" y1="64" x2="425" y2="100"/>
+  </g>
+  <!-- MQA -->
+  <text class="t" x="540" y="22">MQA — 전부 하나의 KV (1 KV head)</text>
+  <g>
+    <rect class="q" x="540" y="40" width="40" height="24" rx="4"/><text class="lbl" x="552" y="56">Q1</text>
+    <rect class="q" x="590" y="40" width="40" height="24" rx="4"/><text class="lbl" x="602" y="56">Q2</text>
+    <rect class="q" x="640" y="40" width="40" height="24" rx="4"/><text class="lbl" x="652" y="56">Q3</text>
+    <rect class="q" x="690" y="40" width="40" height="24" rx="4"/><text class="lbl" x="702" y="56">Q4</text>
+    <rect class="kv" x="595" y="100" width="40" height="24" rx="4"/><text class="lbl" x="601" y="116">KV1</text>
+    <line class="ln" x1="560" y1="64" x2="615" y2="100"/><line class="ln" x1="610" y1="64" x2="615" y2="100"/>
+    <line class="ln" x1="660" y1="64" x2="615" y2="100"/><line class="ln" x1="710" y1="64" x2="615" y2="100"/>
+  </g>
+  <text class="lbl" x="20" y="160">KV cache 크기 ∝ KV head 수 — MHA 4× → GQA 2× → MQA 1× (이 예시 기준)</text>
+  <text class="lbl" x="20" y="182">Q head 수는 유지하고 KV head만 공유. Uptrained GQA는 MHA에 가까운 품질, MQA에 가까운 속도를 노린다.</text>
+  <text class="lbl" x="20" y="212" font-style="italic">MLA (다음 단계): KV head를 줄이는 대신, KV 자체를 저차원 latent 벡터로 압축해 저장 → 본문 §4</text>
+</svg>

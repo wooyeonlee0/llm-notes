@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="290" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="820" height="290" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .lbl { fill:#1f2328; font-size:13px; }
+    .small { fill:#59636e; font-size:11px; }
+    .cache { fill:#ddf4ff; stroke:#0969da; stroke-dasharray:4 3; }
+    .layer { fill:#f6f8fa; stroke:#8c959f; }
+    .new { fill:#fff8c5; stroke:#9a6700; }
+    .ln { stroke:#8c959f; stroke-width:1.2; marker-end:url(#arrL); }
+    .dash { stroke-dasharray:4 3; }
+  </style>
+  <defs><marker id="arrL" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <text class="t" x="16" y="24">KV cache가 아끼는 것: 과거 token의 전체 layer forward</text>
+
+  <!-- past tokens cache lane -->
+  <text class="lbl" x="36" y="54">과거 token들</text>
+  <rect class="cache" x="30" y="66" width="170" height="42" rx="5"/>
+  <text class="small" x="44" y="92">Layer 1: K, V</text>
+  <rect class="cache" x="30" y="116" width="170" height="42" rx="5"/>
+  <text class="small" x="44" y="142">Layer 2: K, V</text>
+  <text class="small" x="98" y="176">⋮</text>
+  <rect class="cache" x="30" y="188" width="170" height="42" rx="5"/>
+  <text class="small" x="44" y="214">Layer N: K, V</text>
+  <text class="small" x="30" y="252">각 layer의 K/V를 읽기만 한다</text>
+
+  <!-- new token forward lane -->
+  <text class="lbl" x="330" y="54">새 token</text>
+  <rect class="new" x="320" y="66" width="80" height="32" rx="5"/>
+  <text class="small" x="336" y="87">x</text>
+  <line class="ln" x1="360" y1="98" x2="360" y2="116"/>
+  <rect class="layer" x="290" y="116" width="140" height="42" rx="5"/>
+  <text class="small" x="304" y="142">Layer 1: Attn + FFN</text>
+  <line class="ln" x1="360" y1="158" x2="360" y2="188"/>
+  <rect class="layer" x="290" y="188" width="140" height="42" rx="5"/>
+  <text class="small" x="304" y="214">Layer N: Attn + FFN</text>
+  <text class="small" x="330" y="252">새 token만 전체 forward</text>
+
+  <!-- append arrows -->
+  <line class="ln dash" x1="290" y1="137" x2="200" y2="87"/>
+  <text class="small" x="214" y="104">k,v append</text>
+  <line class="ln dash" x1="290" y1="209" x2="200" y2="209"/>
+  <text class="small" x="214" y="198">k,v append</text>
+
+  <!-- explanation -->
+  <rect class="layer" x="500" y="70" width="300" height="170" rx="8"/>
+  <text class="lbl" x="516" y="96">왜 cache가 큰 계산을 아끼나</text>
+  <text class="small" x="516" y="122">layer ℓ의 K/V는</text>
+  <text class="small" x="516" y="140">그 앞 layer들의 attention/FFN 결과를</text>
+  <text class="small" x="516" y="158">projection한 값이다.</text>
+  <text class="small" x="516" y="184">그래서 과거 token의 K/V를 저장하면</text>
+  <text class="small" x="516" y="202">그 token의 전체 forward를</text>
+  <text class="small" x="516" y="220">다시 하지 않아도 된다.</text>
+</svg>
