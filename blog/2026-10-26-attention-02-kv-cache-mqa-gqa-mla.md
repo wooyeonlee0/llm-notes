@@ -30,7 +30,7 @@ nav: blog
 
 이 편의 주제는 그 cache가 **너무 커서(HBM에 다 안 들어가고, 읽는 비용이 크다)** 어떻게 줄이는가다. #1에 기본 개념이 더 있고, 여기서는 줄이는 방법(MQA/GQA/MLA)을 본다.
 
-물리적인 저장·이동은 다른 페이지에 맡긴다: **HBM/SMEM/register 계층과 tile 이동**은 Serving #2, **attention kernel의 Q/K/V tile 처리**는 Attention #4, **paged layout과 decode 중 read/append 경로**는 Serving #9에서 다룬다.
+물리적인 저장·이동은 다른 페이지에 맡긴다: **HBM/SMEM/register 계층과 tile 이동**은 [Serving #2](#), **attention kernel의 Q/K/V tile 처리**는 [Attention #4](#), **paged layout과 decode 중 read/append 경로**는 [Serving #9](#)에서 다룬다.
 
 ## 1. Serving에서 KV cache가 하는 역할
 
@@ -40,7 +40,7 @@ nav: blog
 - **Prefix 재사용 (cache hit)**: 같은 prefix(시스템 프롬프트, 공유 문서)를 다른 요청이 쓸 때 재계산 없이 재사용 → TTFT 절감.
 - **Capacity 결정**: HBM의 상당 부분을 차지하므로, 동시에 처리할 수 있는 요청 수와 mem-fraction의 핵심 변수가 된다.
 - **Lifecycle 관리**: 요청 종료 시 회수, 오래 안 쓰이면 evict, 부족하면 L2 host DRAM/L3 external backend로 offload 후 복원. retraction(부족 시 쫓아내고 재개)도 이 관리의 일부다.
-- **분산 배치·전이**: TP rank별 KV shard, prefill/decode disaggregation에서 prefill → decode worker로 KV handoff. 자세한 배치와 복제 예외는 Serving #9에서 다룬다.
+- **분산 배치·전이**: TP rank별 KV shard, prefill/decode disaggregation에서 prefill → decode worker로 KV handoff. 자세한 배치와 복제 예외는 [Serving #9](#)에서 다룬다.
 
 ## 2. KV cache 크기 — 숫자로 감 잡기
 
@@ -60,7 +60,7 @@ $$k_{\text{tok}} = 2 \times n_{\text{layers}} \times n_{\text{heads}} \times d_{
 
 $$M_{\text{step}} \approx W_{\text{step}} + \sum_{i=1}^{B} L_i k_{\text{tok}}$$
 
-여기서 $W_{\text{step}}$는 step에서 읽는 weight bytes, $B$는 active request 수, $L_i$는 request $i$의 context 길이다. **Weight는 batch가 공유하지만, KV는 request별 $L_i$에 비례해 쌓인다.** 그래서 batch와 context가 커지면 KV가 capacity와 bandwidth의 더 큰 항목이 될 수 있다. 이 정량 분석(capacity와 step당 traffic, weight:KV 비율)은 Serving #3에서 실제 모델 예시로 다룬다. 방법론의 원전은 [kipply의 Transformer Inference Arithmetic](https://kipp.ly/transformer-inference-arithmetic/).
+여기서 $W_{\text{step}}$는 step에서 읽는 weight bytes, $B$는 active request 수, $L_i$는 request $i$의 context 길이다. **Weight는 batch가 공유하지만, KV는 request별 $L_i$에 비례해 쌓인다.** 그래서 batch와 context가 커지면 KV가 capacity와 bandwidth의 더 큰 항목이 될 수 있다. 이 정량 분석(capacity와 step당 traffic, weight:KV 비율)은 [Serving #3](#)에서 실제 모델 예시로 다룬다. 방법론의 원전은 [kipply의 Transformer Inference Arithmetic](https://kipp.ly/transformer-inference-arithmetic/).
 
 최적화 기법들은 결국 이 공식의 변수 하나씩을 줄이는 싸움. 이 편에서는 그중 **attention 구조 변형(MQA/GQA/MLA)만 다룬다** — head 수와 latent 차원을 바꾸는 방법들이다. 나머지 인자들은 별도 페이지로:
 
@@ -68,8 +68,8 @@ $$M_{\text{step}} \approx W_{\text{step}} + \sum_{i=1}^{B} L_i k_{\text{tok}}$$
 |---|---|---|
 | $n_{\text{heads}}$(KV) | MQA / GQA | 이 편 §3 |
 | $n_{\text{heads}} \times d_{\text{head}}$ → latent 차원 | MLA | 이 편 §4 (+ #5 심화) |
-| bytes/elem (dtype) | weights/KV/activation 양자화 | Serving #10 |
-| GPU에 안 들어가는 캐시 | HiCache L2/L3 (host DRAM / external backend) | Serving #7 |
+| bytes/elem (dtype) | weights/KV/activation 양자화 | [Serving #10](#) |
+| GPU에 안 들어가는 캐시 | HiCache L2/L3 (host DRAM / external backend) | [Serving #7](#) |
 
 ## 3. MQA / GQA — KV head를 공유시킨다
 
@@ -115,7 +115,7 @@ MLA의 기본 구조는 **latent를 cache하고, 필요하면 K/V를 복원하�
 
 단순 계산으로 보면, full K/V가 $2\times8192=16384$ elements일 때 latent가 512 elements라면 $512/16384=1/32$다. 즉 **같은 layer·token 기준으로 저장량이 1/32가 된다.** 실제 RoPE key와 모델별 cache payload·정확한 비율은 #5에서 다룬다.
 
-**심화 링크**: Attention #5에서 down/up projection, matrix absorption, decoupled RoPE와 실제 KV pool payload를 다시 자세히 본다. 이 편에서는 아래 비교 표처럼 **MQA/GQA와 다른 축의 압축**이라는 큰 그림만 잡으면 된다.
+**심화 링크**: [Attention #5](#)에서 down/up projection, matrix absorption, decoupled RoPE와 실제 KV pool payload를 다시 자세히 본다. 이 편에서는 아래 비교 표처럼 **MQA/GQA와 다른 축의 압축**이라는 큰 그림만 잡으면 된다.
 
 요약 비유: GQA는 여러 Q가 같은 KV를 공유해 아끼고, MLA는 압축된 latent 표현으로 연산해 cache entry를 줄인다.
 
@@ -128,9 +128,9 @@ MLA의 기본 구조는 **latent를 cache하고, 필요하면 K/V를 복원하�
 | 4-bit KV quantization/FP8 (양자화) | bytes/elem | 저장 정밀도 |
 | HiCache L2/L3 | GPU에 올릴 양 (오프로딩) | 메모리 계층 |
 
-서로 직교라 **조합 가능**하다. 예를 들어 DSV4-Flash의 MLA에 4-bit KV quantization을 적용한 **별도 runtime port**도 있다 (Serving #10). 이는 stock checkpoint의 기본 KV dtype이 아니라 port에서의 적용 사례다. latent $c_t^{KV}$를 양자화하면 압축률이 곱해진다.
+서로 직교라 **조합 가능**하다. 예를 들어 DSV4-Flash의 MLA에 4-bit KV quantization을 적용한 **별도 runtime port**도 있다 ([Serving #10](#)). 이는 stock checkpoint의 기본 KV dtype이 아니라 port에서의 적용 사례다. latent $c_t^{KV}$를 양자화하면 압축률이 곱해진다.
 
-> 양자화·오프로딩(L2/L3)은 attention 구조가 아니라 **저장/계층 영역**이라 여기서는 다루지 않는다. Quantization은 **Serving #10**, 오프로딩은 Serving #7에서.
+> 양자화·오프로딩(L2/L3)은 attention 구조가 아니라 **저장/계층 영역**이라 여기서는 다루지 않는다. Quantization은 **[Serving #10](#)**, 오프로딩은 [Serving #7](#)에서.
 
 ## 6. 이번 편에서 챙길 것
 
@@ -139,7 +139,7 @@ MLA의 기본 구조는 **latent를 cache하고, 필요하면 K/V를 복원하�
 3. MLA = full K/V 대신 latent $c_t^{KV}$를 cache한다. 실제 inference에서 full K/V 복원을 피하는 absorption 최적화는 #5에서 다룬다.
 4. GQA/MLA/양자화/오프로딩은 서로 다른 인자를 줄이므로 조합된다.
 
-**다음 편**: Attention #3 — RoPE가 뭘 회전시키는지, 그리고 왜 long context가 어려운지.
+**다음 편**: [Attention #3](#) — RoPE가 뭘 회전시키는지, 그리고 왜 long context가 어려운지.
 
 ## 참고 자료 (References)
 
