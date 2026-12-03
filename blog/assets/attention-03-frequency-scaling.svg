@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="800" height="330" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .h { fill:#1f2328; font-weight:bold; font-size:13px; }
+    .lbl { fill:#1f2328; font-size:12px; }
+    .small { fill:#59636e; font-size:11px; }
+    .box { fill:#f6f8fa; stroke:#8c959f; }
+    .fast { fill:#ddf4ff; stroke:#0969da; }
+    .slow { fill:#fff8c5; stroke:#bf8700; }
+    .ln { stroke:#8c959f; stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  </style>
+  <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <text class="t" x="20" y="24">NTK / YaRN = frequency scaling</text>
+  <text class="small" x="20" y="46">position 자체를 줄이는 PI와 달리, pair별 회전 속도 θᵢ를 줄인다</text>
+
+  <!-- Before -->
+  <rect class="box" x="30" y="70" width="300" height="210" rx="6"/>
+  <text class="h" x="50" y="100">기존 회전 속도</text>
+  <rect class="fast" x="60" y="122" width="240" height="48" rx="5"/>
+  <text class="lbl" x="76" y="151">pair 0: θ₀ = 1 (빠름)</text>
+  <rect class="slow" x="60" y="184" width="240" height="48" rx="5"/>
+  <text class="lbl" x="76" y="213">pair 1: θ₁ = 0.01 (느림)</text>
+  <text class="small" x="60" y="258">pair마다 다른 period</text>
+
+  <path class="ln" d="M340 174 H390"/>
+  <text class="lbl" x="346" y="158">frequency scaling</text>
+
+  <!-- After -->
+  <rect class="box" x="400" y="70" width="370" height="210" rx="6"/>
+  <text class="h" x="420" y="100">조정된 회전 속도</text>
+  <rect class="fast" x="430" y="122" width="300" height="48" rx="5"/>
+  <text class="lbl" x="446" y="151">고주파: θ₀′ ≈ θ₀ (거의 유지)</text>
+  <rect class="slow" x="430" y="184" width="300" height="48" rx="5"/>
+  <text class="lbl" x="446" y="213">저주파: θ₁′ &lt; θ₁ (더 느리게)</text>
+  <text class="small" x="430" y="258">저주파 pair의 period를 늘려 새로운 position regime에 맞춤</text>
+
+  <text class="lbl" x="30" y="312">핵심: position을 줄이는 게 아니라, 회전 속도를 바꾼다.</text>
+</svg>

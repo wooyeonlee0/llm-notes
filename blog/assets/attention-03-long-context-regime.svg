@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="860" height="360" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .h { fill:#1f2328; font-weight:bold; font-size:13px; }
+    .lbl { fill:#1f2328; font-size:12px; }
+    .small { fill:#59636e; font-size:11px; }
+    .box { fill:#f6f8fa; stroke:#8c959f; }
+    .train { fill:#ddf4ff; stroke:#0969da; }
+    .new { fill:#fff8c5; stroke:#bf8700; }
+    .ln { stroke:#8c959f; stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  </style>
+  <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <text class="t" x="20" y="24">long context에서는 position과 상대 거리 Δ가 함께 늘어난다</text>
+
+  <!-- Training 4K -->
+  <rect class="box" x="30" y="60" width="360" height="220" rx="6"/>
+  <text class="h" x="50" y="90">학습 4K</text>
+  <line x1="60" y1="150" x2="350" y2="150" stroke="#8c959f" stroke-width="2"/>
+  <text class="small" x="58" y="170">0</text>
+  <text class="small" x="320" y="170">4095</text>
+  <circle cx="140" cy="150" r="5" fill="#1a7f37"/>
+  <text class="small" x="118" y="132">key n=2000</text>
+  <circle cx="300" cy="150" r="5" fill="#0969da"/>
+  <text class="small" x="272" y="132">query m=3500</text>
+  <path class="ln" d="M145 150 H295"/>
+  <text class="lbl" x="192" y="190">Δ = 1500</text>
+  <text class="small" x="60" y="232">학습한 상대 거리</text>
+
+  <!-- Evaluation 32K -->
+  <rect class="box" x="430" y="60" width="400" height="220" rx="6"/>
+  <text class="h" x="450" y="90">평가 32K</text>
+  <line x1="460" y1="150" x2="800" y2="150" stroke="#8c959f" stroke-width="2"/>
+  <text class="small" x="458" y="170">0</text>
+  <text class="small" x="760" y="170">32767</text>
+  <rect class="new" x="480" y="200" width="270" height="24" rx="4"/>
+  <text class="small" x="492" y="217">Δ &gt; 4095: 학습하지 못한 영역</text>
+  <circle cx="480" cy="150" r="5" fill="#1a7f37"/>
+  <text class="small" x="458" y="132">key n=2000</text>
+  <circle cx="730" cy="150" r="5" fill="#0969da"/>
+  <text class="small" x="700" y="132">query m=30000</text>
+  <path class="ln" d="M485 150 H725"/>
+  <text class="lbl" x="590" y="180">Δ = 28000</text>
+  <text class="small" x="460" y="250">학습하지 못한 더 긴 상대 거리</text>
+
+  <text class="lbl" x="30" y="316">QK score에는 position 자체 뿐 아니라 Δ = m − n이 들어간다.</text>
+  <text class="small" x="30" y="340">새로운 position뿐 아니라, 새로운 상대 거리 Δ가 학습 범위를 벗어난다.</text>
+</svg>

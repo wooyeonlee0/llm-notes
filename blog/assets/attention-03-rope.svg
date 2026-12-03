@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="860" height="330" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .lbl { fill:#1f2328; font-size:12px; }
+    .small { fill:#59636e; font-size:11px; }
+    .ax { stroke:#8c959f; stroke-width:1; }
+    .q { stroke:#0969da; stroke-width:2.2; marker-end:url(#aq); }
+    .k { stroke:#1a7f37; stroke-width:2.2; marker-end:url(#ak); }
+    .arc { fill:none; stroke:#bf8700; stroke-width:1.8; stroke-dasharray:4,2; marker-end:url(#aa); }
+    .box { fill:#f6f8fa; stroke:#8c959f; }
+  </style>
+  <defs>
+    <marker id="aq" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#0969da"/></marker>
+    <marker id="ak" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#1a7f37"/></marker>
+    <marker id="aa" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#bf8700"/></marker>
+  </defs>
+
+  <text class="t" x="20" y="24">pair 0에서 q′와 k′의 회전량 차이는 (20−18)·1 = 2 rad</text>
+
+  <!-- one shared plane -->
+  <text class="lbl" x="30" y="62">pair 0 = (1,0), m = 20, n = 18</text>
+  <line class="ax" x1="150" y1="82" x2="150" y2="240"/>
+  <line class="ax" x1="55" y1="170" x2="245" y2="170"/>
+  <circle cx="150" cy="170" r="70" fill="none" stroke="#e1e4e8"/>
+  <line x1="150" y1="170" x2="220" y2="170" stroke="#8c959f" stroke-width="2"/>
+  <text class="small" x="166" y="192">원래 q=k</text>
+
+  <!-- equal-length rotated vectors -->
+  <line class="q" x1="150" y1="170" x2="178.6" y2="106.1"/>
+  <line class="k" x1="150" y1="170" x2="196.2" y2="222.6"/>
+  <text class="lbl" x="176" y="100" fill="#0969da">q′ (20 rad)</text>
+  <text class="lbl" x="200" y="240" fill="#1a7f37">k′ (18 rad)</text>
+
+  <!-- residual angle between q' and k' -->
+  <path class="arc" d="M178.6 106.1 A70 70 0 0 1 196.2 222.6"/>
+  <text class="small" x="205" y="155" fill="#bf8700">2 rad</text>
+
+  <!-- worked dot product -->
+  <rect class="box" x="300" y="70" width="530" height="164" rx="6"/>
+  <text class="t" x="322" y="100">pair 0 = (1,0), m = 20, n = 18</text>
+  <text class="lbl" x="322" y="132">q′·k′ = cos20·cos18 + sin20·sin18</text>
+  <text class="lbl" x="322" y="164">= cos(20−18) = cos2 ≈ −0.416</text>
+  <text class="small" x="322" y="194">이 예에서는 두 vector의 사이각에 상대 위치가 들어간다.</text>
+  <text class="small" x="322" y="216">실제 score는 content q,k에도 depend한다.</text>
+
+  <text class="small" x="20" y="278">원래 q=k에서 query는 mθᵢ, key는 nθᵢ만큼 돌린 뒤, 그 차이가 (m−n)θᵢ다.</text>
+  <text class="small" x="20" y="304">raw rotated QK dot product는 모든 pair의 기여를 합치고, attention logit은 여기에 1/√d_k를 곱한다.</text>
+</svg>

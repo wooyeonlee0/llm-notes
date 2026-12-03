@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="760" height="280" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .h { fill:#1f2328; font-weight:bold; font-size:13px; }
+    .lbl { fill:#1f2328; font-size:12px; }
+    .small { fill:#59636e; font-size:11px; }
+    .box { fill:#f6f8fa; stroke:#8c959f; }
+    .train { fill:#ddf4ff; stroke:#0969da; }
+    .ln { stroke:#8c959f; stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  </style>
+  <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <text class="t" x="20" y="24">Position Interpolation은 position을 다시 학습 범위로 압축한다</text>
+
+  <rect class="box" x="30" y="60" width="700" height="72" rx="6"/>
+  <text class="h" x="50" y="88">원래 평가 position: 0–32K</text>
+  <line x1="60" y1="110" x2="700" y2="110" stroke="#8c959f" stroke-width="2"/>
+  <circle cx="650" cy="110" r="5" fill="#0969da"/>
+  <text class="small" x="620" y="96">query m=30000</text>
+
+  <path class="ln" d="M380 140 V170"/>
+  <text class="lbl" x="396" y="160">m → m/s</text>
+
+  <rect class="train" x="30" y="178" width="700" height="72" rx="6"/>
+  <text class="h" x="50" y="206">축소된 position: 학습한 4K에 가까운 범위</text>
+  <line x1="60" y1="228" x2="380" y2="228" stroke="#0969da" stroke-width="2"/>
+  <circle cx="355" cy="228" r="5" fill="#0969da"/>
+  <text class="small" x="320" y="214">query m/s ≈ 3750</text>
+  <text class="small" x="420" y="232">새로운 Δ도 학습한 regime에 가까워진다</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="400" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .lbl { fill:#1f2328; font-size:13px; }
+    .small { fill:#59636e; font-size:11px; }
+    .inner { fill:#ffffff; stroke:#bf8700; }
+    .core { fill:#fff8c5; stroke:#9a6700; }
+    .rope { fill:#fff8c5; stroke:#bf8700; stroke-width:2.5; filter:url(#shadow); }
+    .ln { stroke:#8c959f; stroke-width:1.6; fill:none; marker-end:url(#arr); }
+    .ax { stroke:#8c959f; stroke-width:1; }
+    .q { stroke:#0969da; stroke-width:2; marker-end:url(#aq); }
+    .orig { stroke:#59636e; stroke-width:2; stroke-dasharray:3,2; }
+    .pt0 { fill:#59636e; }
+    .pt1 { fill:#0969da; }
+  </style>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker>
+    <marker id="aq" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#0969da"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.18"/></filter>
+  </defs>
+
+  <text class="t" x="20" y="24">RoPE overview — q, k만 회전하는 부분을 확대한다</text>
+
+  <text class="lbl" x="10" y="176">q,k,v</text>
+  <path class="ln" d="M48 170 H80 V150 H90"/>
+
+  <rect class="rope" x="70" y="44" width="650" height="300" rx="6"/>
+  <text class="lbl" x="90" y="74">q, k만 회전</text>
+  <text class="small" x="90" y="98">2D pair별로 position에 따라 돌린다</text>
+  <text class="small" x="90" y="150">q = [1,0,0,1]</text>
+
+  <path class="ln" d="M190 145 H240 V115 H280"/>
+  <path class="ln" d="M240 145 V225 H280"/>
+
+  <!-- Pair 0: original point -->
+  <text class="small" x="280" y="70">pair 0 = (1,0), 예: m = 20</text>
+  <line class="ax" x1="330" y1="80" x2="330" y2="150"/>
+  <line class="ax" x1="295" y1="115" x2="365" y2="115"/>
+  <circle cx="330" cy="115" r="35" fill="none" stroke="#e1e4e8"/>
+  <line class="orig" x1="330" y1="115" x2="365" y2="115"/>
+  <circle class="pt0" cx="365" cy="115" r="4"/>
+  <text class="small" x="340" y="98">(1,0)</text>
+
+  <!-- Pair 0: rotated point -->
+  <path class="ln" d="M370 115 H455"/>
+  <text class="small" x="386" y="100" fill="#bf8700">mθ0 = 20 rad</text>
+  <line class="ax" x1="500" y1="80" x2="500" y2="150"/>
+  <line class="ax" x1="465" y1="115" x2="535" y2="115"/>
+  <circle cx="500" cy="115" r="35" fill="none" stroke="#e1e4e8"/>
+  <line class="q" x1="500" y1="115" x2="514.3" y2="83.05"/>
+  <circle class="pt1" cx="514.3" cy="83.05" r="4"/>
+  <text class="small" x="505" y="76">(0.408, 0.913)</text>
+
+  <!-- Pair 1: original point -->
+  <text class="small" x="280" y="180">pair 1 = (0,1)</text>
+  <line class="ax" x1="330" y1="190" x2="330" y2="260"/>
+  <line class="ax" x1="295" y1="225" x2="365" y2="225"/>
+  <circle cx="330" cy="225" r="35" fill="none" stroke="#e1e4e8"/>
+  <line class="orig" x1="330" y1="225" x2="330" y2="190"/>
+  <circle class="pt0" cx="330" cy="190" r="4"/>
+  <text class="small" x="340" y="186">(0,1)</text>
+
+  <!-- Pair 1: rotated point -->
+  <path class="ln" d="M370 225 H455"/>
+  <text class="small" x="386" y="210" fill="#bf8700">mθ1 = 0.2 rad</text>
+  <line class="ax" x1="500" y1="190" x2="500" y2="260"/>
+  <line class="ax" x1="465" y1="225" x2="535" y2="225"/>
+  <circle cx="500" cy="225" r="35" fill="none" stroke="#e1e4e8"/>
+  <line class="q" x1="500" y1="225" x2="493.05" y2="190.7"/>
+  <circle class="pt1" cx="493.05" cy="190.7" r="4"/>
+  <text class="small" x="505" y="188">(−0.199, 0.980)</text>
+
+  <!-- Recombined output -->
+  <path class="ln" d="M540 115 H560 V150 H580"/>
+  <path class="ln" d="M540 225 H560 V190 H580"/>
+  <rect class="inner" x="580" y="126" width="120" height="92" rx="5"/>
+  <text class="small" x="592" y="152">q′ = [0.408,0.913,</text>
+  <text class="small" x="592" y="174">       −0.199,0.980]</text>
+  <text class="small" x="592" y="200">원래 순서대로 이어 붙임</text>
+  <text class="small" x="90" y="330">K도 같은 방식으로 nθᵢ만큼 돌린다. V는 회전하지 않음</text>
+
+  <!-- To Attention calculation, clipped harder -->
+  <path class="ln" d="M700 172 H760"/>
+  <text class="small" x="724" y="160">q′,k′,v</text>
+  <rect class="core" x="760" y="106" width="170" height="128" rx="6"/>
+  <text class="lbl" x="774" y="136">Attention 계산</text>
+  <text class="small" x="774" y="162">s = q′k′^T / √d_k</text>
+  <text class="small" x="774" y="184">α = softmax(s)</text>
+  <text class="small" x="774" y="206">z = Σ α_j v_j</text>
+  <text class="small" x="774" y="228">…</text>
+
+  <text class="small" x="20" y="376">RoPE는 q/k를 회전시키고, 내적·softmax·weighted sum은 Attention 계산에서 한다.</text>
+</svg>

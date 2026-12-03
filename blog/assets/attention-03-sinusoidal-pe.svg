@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="900" height="340" fill="#ffffff"/>
+  <style>
+    .t { fill:#1f2328; font-weight:bold; font-size:14px; }
+    .lbl { fill:#1f2328; font-size:12px; }
+    .small { fill:#59636e; font-size:11px; }
+    .pos { fill:#f6f8fa; stroke:#8c959f; }
+    .sin { fill:#ddf4ff; stroke:#0969da; }
+    .cos { fill:#dafbe1; stroke:#1a7f37; }
+    .sum { fill:#fff8c5; stroke:#bf8700; }
+    .ln { stroke:#8c959f; stroke-width:1.2; fill:none; marker-end:url(#arrP); }
+    .group { stroke:#8c959f; stroke-width:1; fill:none; }
+  </style>
+  <defs><marker id="arrP" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8c959f"/></marker></defs>
+
+  <text class="t" x="20" y="24">pos를 component에 대입해 position vector p(pos)를 만들고, embedding에 더한다</text>
+
+  <!-- position input -->
+  <rect class="pos" x="20" y="108" width="80" height="48" rx="5"/>
+  <text class="lbl" x="44" y="137">pos</text>
+  <path class="ln" d="M100 132 H140"/>
+
+  <!-- four components in formula order -->
+  <rect class="sin" x="140" y="48" width="170" height="34" rx="4"/>
+  <text class="lbl" x="154" y="71">sin(pos)</text>
+  <rect class="cos" x="140" y="90" width="170" height="34" rx="4"/>
+  <text class="lbl" x="154" y="113">cos(pos)</text>
+  <rect class="sin" x="140" y="150" width="170" height="34" rx="4"/>
+  <text class="lbl" x="154" y="173">sin(pos/100)</text>
+  <rect class="cos" x="140" y="192" width="170" height="34" rx="4"/>
+  <text class="lbl" x="154" y="215">cos(pos/100)</text>
+
+  <!-- pair grouping -->
+  <path class="group" d="M322 48 H332 V124 H322"/>
+  <text class="small" x="340" y="91">i=0</text>
+  <path class="group" d="M322 150 H332 V226 H322"/>
+  <text class="small" x="340" y="193">i=1</text>
+
+  <!-- vector -->
+  <path class="ln" d="M372 132 H400"/>
+  <rect class="pos" x="400" y="108" width="180" height="48" rx="5"/>
+  <text class="lbl" x="418" y="137">position vector p(pos)</text>
+  <text class="small" x="400" y="174">4개 component를 순서대로 묶은 vector</text>
+
+  <!-- genuine two-input addition -->
+  <path class="ln" d="M580 132 H630 V158"/>
+  <rect class="pos" x="400" y="210" width="180" height="48" rx="5"/>
+  <text class="lbl" x="420" y="239">word embedding x</text>
+  <path class="ln" d="M580 234 H630 V174"/>
+  <circle class="sum" cx="650" cy="166" r="18"/>
+  <text class="lbl" x="645" y="172">+</text>
+  <path class="ln" d="M668 166 H710"/>
+  <rect class="sin" x="710" y="140" width="160" height="52" rx="5"/>
+  <text class="lbl" x="730" y="171">x + p(pos)</text>
+
+  <text class="small" x="20" y="286">같은 pos를 네 component에 대입해 p(pos)를 만든다. 그 vector를 token의 word embedding x에 element-wise로 더해 attention 입력으로 쓴다.</text>
+  <text class="small" x="20" y="310">실제 숫자 예시는 아래 표에서 확인한다.</text>
+</svg>
